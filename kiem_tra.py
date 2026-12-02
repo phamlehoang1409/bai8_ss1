@@ -55,12 +55,12 @@ if __name__ == "__main__":
     for name, check in CHECKS:
         try:
             check()
-            print("ĐẠT      |", name)
+            print("ĐẠT      ", name)
             passed += 1
         except NotImplementedError:
-            print("CHƯA LÀM |", name)
+            print("CHƯA LÀM ", name)
         except AssertionError as error:
-            print("CHƯA ĐẠT |", name, "-", error)
+            print("CHƯA ĐẠT ", name, "-", error)
         except Exception as error:
-            print("LỖI      |", name, "-", type(error).__name__, error)
+            print("LỖI      ", name, "-", type(error).__name__, error)
     print(f"Kết quả: {passed}/{len(CHECKS)} mục đạt")
